@@ -1,0 +1,35 @@
+[project]
+name = "type-safe-monitor-cli"
+version = "0.2.0"
+description = "Watch changing job output and return JSON when an agent should resume."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+type-safe-monitor = "type_safe_monitor_cli.cli:main"
+typesafe-monitor = "type_safe_monitor_cli.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/type_safe_monitor_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/type_safe_monitor_cli/*.py",
+    "/tests/test_wait_cli.py",
+    "/examples/demo.py",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]

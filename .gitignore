@@ -1,0 +1,18 @@
+# Keep local files out of releases. List new public files explicitly.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/pyproject.toml
+!/examples/
+/examples/*
+!/examples/demo.py
+!/src/
+/src/*
+!/src/type_safe_monitor_cli/
+/src/type_safe_monitor_cli/*
+!/src/type_safe_monitor_cli/__init__.py
+!/src/type_safe_monitor_cli/cli.py
+!/tests/
+/tests/*
+!/tests/test_wait_cli.py
